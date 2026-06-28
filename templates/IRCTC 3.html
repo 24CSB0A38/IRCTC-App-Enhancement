@@ -126,6 +126,18 @@
         document.getElementById("back").addEventListener("click", function () {
             window.location.href = "IRCTC 2.html";
         });
+        // Map train numbers to database IDs (matching schema.sql INSERT order)
+        const trainIdMap = {
+            '12727': 1, // Godavari Express
+            '12704': 2, // Falaknuma Express
+            '12285': 3, // Duronto Express
+            '12805': 4, // Janmabhoomi Express
+            '11019': 5, // Konark Express
+            '17016': 6, // Visakha Express
+            '12713': 7, // Satavahana Express
+            '17240': 8  // Simhadri Express
+        };
+
         function selectTrain(trainNumber, trainName, seatsSleeper, seatsAC1, startTime, totalTime) {
             // Calculate end time based on total time
             const endTime = calculateEndTime(startTime, totalTime);
@@ -138,6 +150,8 @@
             localStorage.setItem("startTime", startTime);
             localStorage.setItem("totalTime", totalTime);
             localStorage.setItem("endTime", endTime);
+            // Store database ID so downstream pages can call the MySQL API
+            localStorage.setItem("trainId", trainIdMap[trainNumber] || 1);
             window.location.href = "IRCTC 5.html";
         }
         function calculateEndTime(startTime, totalTime) {

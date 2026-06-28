@@ -16,46 +16,16 @@
             font-family: 'Bree Serif', serif;
         }
 
-        #maintext {
-            font-size: 40px;
-        }
-
-        #secondtext {
-            margin-top: 10px;
-            font-size: 25px;
-        }
-
-        #login {
-            position: absolute;
-            left: 1200px;
-            top: 50px;
-            font-size: 24px;
-            height: 40px;
-            width: 250px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            border: 2px solid black;
-            border-radius: 7px;
-            cursor: pointer;
-            background-color: rgb(242, 244, 248);
-        }
-
-        #seatingArrangement {
-            position: absolute;
-            top: 350px;
-            left: 50px;
-        }
+        #maintext { font-size: 40px; }
+        #secondtext { margin-top: 10px; font-size: 25px; }
 
         body {
             font-family: Arial, sans-serif;
             text-align: center;
             background-color: #a0a0f6;
-            /* Blue background */
             margin: 0;
             padding: 20px;
         }
-
 
         #part2 {
             position: absolute;
@@ -65,35 +35,6 @@
             width: 1490px;
             border-radius: 10px;
             border: 3px solid rgb(52, 43, 44);
-        }
-
-        .compartments {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            margin-top: 20px;
-        }
-
-        .compartment {
-            margin: 5px;
-            padding: 0px;
-            border: 2px solid #007BFF;
-            border-radius: 5px;
-            width: 150px;
-            background-color: #f9f9f9;
-        }
-
-        .seat {
-            display: inline-block;
-            width: 45px;
-            height: 40px;
-            margin: 5px;
-            background-color: #e0e0e0;
-            line-height: 40px;
-            text-align: center;
-            border-radius: 5px;
-            cursor: pointer;
-
         }
 
         .icon {
@@ -112,103 +53,179 @@
             top: 50px;
         }
 
-        #S2 {
-            position: absolute;
-            left: 450px;
-        }
+        #S2 { position: absolute; left: 450px; }
+        #S3 { position: absolute; left: 550px; }
+        #S4 { position: absolute; left: 650px; }
+        #S5 { position: absolute; left: 750px; }
 
-        #S3 {
-            position: absolute;
-            left: 550px;
-        }
-
-        #S4 {
-            position: absolute;
-            left: 650px;
-        }
-
-        #S5 {
-            position: absolute;
-            left: 750px;
-        }
-
-        #S6 {
-            position: absolute;
-            left: 850px;
-        }
-
-        #S7 {
-            position: absolute;
-            left: 950px;
-        }
-
-        #S8 {
-            position: absolute;
-            left: 1050px;
-        }
-
-        #S9 {
-            position: absolute;
-            left: 1150px;
-        }
-
-        .occupied {
-            background-color: #fc515f;
-            color: white;
-            cursor: not-allowed;
-        }
-
-        .selected {
-            background-color: #28a745;
-            color: white;
-        }
-
-        .side-berth {
-            width: 65px;
-        }
-        #back {
-            height: 40px;
-            width: 100px;
-            border-radius: 4px;
+        /* ── Preference filter ── */
+        #preferenceBar {
+            position: relative;
+            margin-top: 155px;
             display: flex;
-            font-size: 20px;
-            font-family: 'Bree Serif', serif;
-            justify-content: center;
             align-items: center;
+            gap: 10px;
+            padding: 8px 20px;
+            background: #e8eaf6;
+            border-radius: 8px;
+            width: fit-content;
+        }
+        #preferenceBar label { font-weight: bold; font-size: 15px; }
+        #prefSelect {
+            font-size: 15px;
+            padding: 5px 10px;
+            border-radius: 5px;
+            border: 1px solid #999;
+        }
+        #filterBtn {
+            padding: 5px 14px;
+            font-size: 14px;
+            border-radius: 5px;
+            border: none;
+            background: rgb(10, 80, 203);
+            color: white;
+            cursor: pointer;
+        }
+        #filterInfo { font-size: 13px; color: #444; margin-left: 6px; }
+
+        /* ── Legend ── */
+        #legend {
+            display: flex;
+            gap: 18px;
+            padding: 8px 20px;
+            margin-top: 8px;
+            background: #f5f5f5;
+            border-radius: 8px;
+            width: fit-content;
+            font-size: 13px;
+            align-items: center;
+        }
+        .legend-box {
+            width: 20px; height: 20px;
+            border-radius: 4px;
+            display: inline-block;
+            vertical-align: middle;
+            margin-right: 4px;
+        }
+
+        /* ── Seat grid ── */
+        .compartments {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 16px;
+        }
+        .compartment {
+            margin: 5px; padding: 0px;
+            border: 2px solid #007BFF;
+            border-radius: 5px; width: 150px;
+            background-color: #f9f9f9;
+        }
+        .seat {
+            display: inline-block;
+            width: 45px; height: 40px;
+            margin: 5px;
+            background-color: #e0e0e0;
+            line-height: 22px;
+            text-align: center;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 11px;
+            vertical-align: top;
+        }
+        .seat .seat-num { font-weight: bold; font-size: 12px; }
+        .seat .seat-lbl { font-size: 9px; color: #555; }
+        .occupied  { background-color: #fc515f; color: white; cursor: not-allowed; }
+        .occupied .seat-lbl { color: #fdd; }
+        .selected  { background-color: #28a745; color: white; }
+        .selected .seat-lbl { color: #cfc; }
+        .dimmed    { opacity: 0.35; cursor: not-allowed; }
+        .side-berth { width: 65px; }
+
+        #back {
+            height: 40px; width: 100px; border-radius: 4px;
+            display: flex; font-size: 20px; font-family: 'Bree Serif', serif;
+            justify-content: center; align-items: center;
             background-color: rgb(252, 252, 252);
-            position: absolute;
-            left: 100px;
-            top: 50px;
+            position: absolute; left: 100px; top: 50px;
         }
-        #coach{
-            position: absolute;
-            top:30px;
-            width: 150px;
-            left: 150px;
-            height: 60px;
-            cursor:default;
+        #coach {
+            position: absolute; top: 30px; width: 200px;
+            left: 150px; height: 60px; cursor: default;
+            font-family: 'Bree Serif', serif; font-size: 14px;
+            display: flex; justify-content: center; align-items: center;
         }
-        #coach1{
-            position: absolute;
-            top:30px;
-            width: 250px;
-            left:1150px;
-            height: 60px;
-            cursor:default;
+        #upgradeLabel {
+            position: absolute; top: 30px; width: 250px;
+            left: 1100px; height: 60px; cursor: default;
+            font-family: 'Bree Serif', serif; font-size: 14px;
+            color: rgb(10, 80, 203); font-weight: bold;
+            display: flex; justify-content: center; align-items: center;
         }
         #book {
-            height: 40px;
-            width: 100px;
-            border-radius: 4px;
-            display: flex;
-            font-size: 20px;
-            font-family: 'Bree Serif', serif;
-            justify-content: center;
-            align-items: center;
+            height: 40px; width: 130px; border-radius: 4px;
+            display: flex; font-size: 18px; font-family: 'Bree Serif', serif;
+            justify-content: center; align-items: center;
             background-color: rgb(252, 252, 252);
-            position: absolute;
-            left: 1300px;
-            top: 50px;
+            position: absolute; left: 1290px; top: 50px;
+        }
+        .selected-coach { background-color: #28a745; color: white; }
+
+        /* ── PNR info bar ── */
+        #pnrInfoBar {
+            margin-top: 155px;
+            padding: 10px 20px;
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 8px;
+            font-size: 15px;
+            width: fit-content;
+            text-align: left;
+        }
+
+        /* ── Confirmation / error modal ── */
+        #confirmModal {
+            display: none;
+            position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.55);
+            z-index: 1000;
+            justify-content: center; align-items: center;
+        }
+        #confirmModal.show { display: flex; }
+        #modalBox {
+            background: white;
+            border-radius: 12px;
+            padding: 36px 40px;
+            max-width: 480px; width: 90%;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+        #modalBox h2.success { color: #28a745; }
+        #modalBox h2.error   { color: #cc0000; }
+        #modalBox p  { font-size: 16px; margin: 6px 0; color: #333; }
+        #modalBox .pnr-box {
+            background: #f0f4ff;
+            border: 2px solid #3a5bb0;
+            border-radius: 8px;
+            padding: 12px; margin: 16px 0;
+            font-size: 22px; font-weight: bold;
+            letter-spacing: 3px; color: #1a3a8a;
+        }
+        #modalOkBtn {
+            margin-top: 16px;
+            padding: 10px 32px;
+            font-size: 16px;
+            background: rgb(10, 80, 203);
+            color: white; border: none;
+            border-radius: 6px; cursor: pointer;
+        }
+
+        #statusMsg {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #cc0000;
+            min-height: 20px;
         }
     </style>
 </head>
@@ -219,100 +236,286 @@
         <div id="secondtext"> Safety | Security | Punctuality </div>
     </div>
 
-    <!-- Coach selection area -->
+    <!-- Coach selector bar -->
     <div id="part2">
-        <div class="icon" id="coach">AC Coach</div>
-        <div class="icon" id="coach1">Ticket Upgradation</div>
+        <div id="coach">AC Coach — Ticket Upgrade</div>
+        <div id="upgradeLabel">&#8593; Upgrade to AC</div>
+        <button id="S1" class="icon" onclick="handleCoachClick(0)">A1</button>
+        <button id="S2" class="icon" onclick="handleCoachClick(1)">A2</button>
+        <button id="S3" class="icon" onclick="handleCoachClick(2)">A3</button>
+        <button id="S4" class="icon" onclick="handleCoachClick(3)">A4</button>
+        <button id="S5" class="icon" onclick="handleCoachClick(4)">A5</button>
+        <div id="back" onclick="window.location.href='IRCTC 4.html'">back</div>
+        <div id="book" onclick="confirmUpgrade()">Upgrade</div>
+    </div>
 
-        <button id="S3" class="icon" onclick="handleCoachClick(0)">S1</button>
-        <button id="S4" class="icon" onclick="handleCoachClick(1)">S2</button>
-        <button id="S5" class="icon" onclick="handleCoachClick(2)">S3</button>
-        <button id="S6" class="icon" onclick="handleCoachClick(3)">S4</button>
-      
+    <!-- PNR info banner -->
+    <div id="pnrInfoBar">
+        Upgrading PNR: <strong id="pnrDisplay">—</strong> &nbsp;|&nbsp;
+        Select AC seat(s) below and click <strong>Upgrade</strong>.
+        Your existing Sleeper seat will be released automatically.
+    </div>
+
+    <!-- Seat preference filter -->
+    <div id="preferenceBar">
+        <label for="prefSelect">Seat Preference:</label>
+        <select id="prefSelect">
+            <option value="ALL">All Available</option>
+            <option value="LB">Lower Berth (LB)</option>
+            <option value="UB">Upper Berth (UB)</option>
+            <option value="SLB">Side Lower Berth (SLB)</option>
+            <option value="SUB">Side Upper Berth (SUB)</option>
+        </select>
+        <button id="filterBtn" onclick="applyPreferenceFilter()">Filter</button>
+        <span id="filterInfo">Select an AC coach to see available seats.</span>
+    </div>
+
+    <!-- Legend -->
+    <div id="legend">
+        <span><span class="legend-box" style="background:#e0e0e0;"></span>Available</span>
+        <span><span class="legend-box" style="background:#fc515f;"></span>Occupied</span>
+        <span><span class="legend-box" style="background:#28a745;"></span>Selected for Upgrade</span>
+        <span style="color:#777;">|</span>
+        <span>LB = Lower &nbsp; UB = Upper &nbsp; SLB = Side Lower &nbsp; SUB = Side Upper</span>
     </div>
 
     <div class="compartments" id="seatingArrangement"></div>
-    <div class="icon" id="book">Book</div>
-    <div class="icon" id="back">back</div>
+    <div id="statusMsg"></div>
+
+    <!-- Upgrade result modal -->
+    <div id="confirmModal">
+        <div id="modalBox">
+            <h2 id="modalTitle" class="success">&#10003; Upgrade Successful!</h2>
+            <p id="modalDesc">Your ticket has been upgraded to AC class.</p>
+            <div class="pnr-box" id="modalPnr" style="display:none;">— — — —</div>
+            <p id="modalTrain"></p>
+            <p id="modalCoach"></p>
+            <p id="modalSeats"></p>
+            <button id="modalOkBtn" onclick="closeModal()">OK</button>
+        </div>
+    </div>
+
     <script>
-        let totaloccupied = 0;
-        // Predefined occupied seats for each coach
-        const compartmentOccupiedSeats = [
-            [1, 2, 14, 45, 67, 23, 55, 3, 14, 4,6,8,20,22,24,49,51,54,56,33,37,57,59,65,66,68,70,39,40,58, 72, 30, 47, 19, 1, 38, 63, 21, 26, 55, 34, 11, 48, 35, 7, 31, 52, 61, 46, 5, 43, 64, 2, 9, 18, 69, 16, 36, 12, 60, 32, 15, 29],       // S1 
-            [1, 2, 14, 45, 67, 23, 55, 4,6,8,20,22,24,49,51,54,56,33,37,57,59,68,70,39,40,58, 72, 30, 47, 19, 1, 38, 63, 21, 26, 55, 34, 11, 48, 35, 7, 31, 52, 61, 46, 5, 43, 64, 2, 9, 18, 69, 16, 36, 12, 60, 32, 15, 29], // S2 
-            [34, 12, 58, 21, 44, 66, 4, 17, 29, 8, 39, 49, 25, 70, 15, 1, 36, 68, 11, 20, 61, 32, 57, 48, 5, 63, 14, 50, 72, 23, 26, 41, 18, 33, 64, 3, 60, 45, 2, 46, 9, 38, 24, 62, 7, 27, 40, 16, 65, 30], // S3 
-            [52, 26, 35, 17, 45, 33, 59,25,38,30,9,11,12,13,14,15,16, 10, 42, 31, 49, 1, 67, 27, 3, 47, 36, 2, 64, 6, 70, 68, 19, 62, 46, 39, 71, 44, 54, 65, 29, 51, 23, 56, 63, 58], // S4 
-           ];
+        const trainId     = parseInt(localStorage.getItem("trainId") || "1");
+        const trainName   = localStorage.getItem("trainName") || "Selected Train";
+        // PNR passed via localStorage from IRCTC 2.html after validation
+        const upgradePNR  = localStorage.getItem("upgradePNR") || "";
+        const COACH_NAMES = ["A1","A2","A3","A4","A5"];
 
-        // Function to display seats for the selected coach
-        function handleCoachClick(coachIndex) {
-            const seatingArrangement = document.getElementById("seatingArrangement");
-            seatingArrangement.innerHTML = ''; // Clear previous seats
+        document.getElementById("pnrDisplay").textContent = upgradePNR || "(no PNR found)";
 
-            const seatsPerCompartment = 8; // Seats per compartment
+        let currentCoachIndex = -1;
+        let currentCoachId    = null;
+        let currentSeatsData  = [];
+        let selectedSeatIds   = [];
+        let totalSelected     = 0;
+        const MAX_SEATS       = 12;
 
-            for (let i = 0; i < 9; i++) { // 9 compartments per coach
-                const compartmentDiv = document.createElement("div");
-                compartmentDiv.classList.add("compartment");
-                compartmentDiv.innerHTML = `<h3>Compartment ${i + 1}</h3>`;
+        async function handleCoachClick(coachIndex) {
+            currentCoachIndex = coachIndex;
+            const coachName = COACH_NAMES[coachIndex];
 
-                for (let j = 0; j < seatsPerCompartment; j++) {
-                    const seatNumber = i * seatsPerCompartment + j + 1;
+            document.querySelectorAll(".icon").forEach(b => b.classList.remove("selected-coach"));
+            document.getElementById(`S${coachIndex + 1}`).classList.add("selected-coach");
+
+            selectedSeatIds = [];
+            totalSelected   = 0;
+            document.getElementById("statusMsg").textContent = "";
+
+            const seatingDiv = document.getElementById("seatingArrangement");
+            seatingDiv.innerHTML = '<p style="padding:20px;font-size:16px;">Loading AC seats from database...</p>';
+
+            try {
+                const resp = await fetch(
+                    `http://127.0.0.1:5000/api/seats?train_id=${trainId}&coach_type=AC&coach_name=${coachName}`
+                );
+                if (!resp.ok) throw new Error("API error");
+                const data = await resp.json();
+
+                currentCoachId   = data.coach_id;
+                currentSeatsData = data.seats;
+
+                const available = data.seats.filter(s => !s.is_booked).length;
+                if (available === 0) {
+                    seatingDiv.innerHTML =
+                        `<p style="color:#cc0000;padding:20px;font-size:16px;">
+                         No seats available in ${coachName}. Please try another coach.</p>`;
+                    document.getElementById("filterInfo").textContent =
+                        `No seats available in ${coachName}.`;
+                    return;
+                }
+
+                renderSeatGrid(currentSeatsData, "ALL");
+
+            } catch (err) {
+                seatingDiv.innerHTML =
+                    '<p style="color:red;padding:20px;">Could not load seats. Is Flask running? (python app.py)</p>';
+            }
+        }
+
+        function renderSeatGrid(seats, prefFilter) {
+            const seatingDiv = document.getElementById("seatingArrangement");
+            seatingDiv.innerHTML = "";
+
+            // AC: 48 seats → 8 compartments × 6 seats
+            const seatsPerComp = 6;
+            const numComps     = 8;
+
+            for (let c = 0; c < numComps; c++) {
+                const compSeats = seats.slice(c * seatsPerComp, (c + 1) * seatsPerComp);
+                if (compSeats.length === 0) break;
+
+                const compDiv = document.createElement("div");
+                compDiv.classList.add("compartment");
+                compDiv.innerHTML = `<h3>Compartment ${c + 1}</h3>`;
+
+                compSeats.forEach(seat => {
                     const seatDiv = document.createElement("div");
                     seatDiv.classList.add("seat");
-                    seatDiv.textContent = seatNumber;
 
-                    // Check for side berths and add a special class
-                    if ([7, 8, 15, 16, 23, 24, 31, 32, 39, 40, 47, 48, 55, 56, 63, 64, 71, 72].includes(seatNumber)) {
+                    if (["SLB", "SUB"].includes(seat.seat_type)) {
                         seatDiv.classList.add("side-berth");
                     }
 
-                    if (compartmentOccupiedSeats[coachIndex].includes(seatNumber)) {
+                    seatDiv.innerHTML =
+                        `<div class="seat-num">${seat.seat_number}</div>` +
+                        `<div class="seat-lbl">${seat.seat_type}</div>`;
+
+                    if (seat.is_booked) {
                         seatDiv.classList.add("occupied");
+                    } else if (prefFilter !== "ALL" && seat.seat_type !== prefFilter) {
+                        seatDiv.classList.add("dimmed");
                     } else {
-                        seatDiv.addEventListener("click", function () 
-                        {
-                            if(seatDiv.classList.contains("occupied")) alert("This seat already occupied");
-                            if (seatDiv.classList.contains("selected")) 
-                            {
-                                seatDiv.classList.remove("selected");
-                                totaloccupied -= 1;
-                            } else {
-                                // If seat is not selected, check if the limit has been reached
-                                if (totaloccupied < 1) {
-                                    seatDiv.classList.add("selected");
-                                    totaloccupied += 1;
-                                } else {
-                                    alert("Max Seats Selected");
-                                }
-                            }
-                        });
+                        if (selectedSeatIds.includes(seat.id)) {
+                            seatDiv.classList.add("selected");
+                        }
+                        seatDiv.addEventListener("click", () => toggleSeat(seatDiv, seat));
                     }
 
-                    compartmentDiv.appendChild(seatDiv);
-                }
+                    compDiv.appendChild(seatDiv);
+                });
 
-                seatingArrangement.appendChild(compartmentDiv);
+                seatingDiv.appendChild(compDiv);
+            }
+
+            const msg = document.getElementById("filterInfo");
+            if (prefFilter !== "ALL") {
+                const count = seats.filter(s => !s.is_booked && s.seat_type === prefFilter).length;
+                msg.textContent = `Showing ${count} available ${prefFilter} seats.`;
+            } else {
+                const count = seats.filter(s => !s.is_booked).length;
+                msg.textContent = `${count} AC seats available. Select up to ${MAX_SEATS} for upgrade.`;
             }
         }
-        document.getElementById("back").addEventListener("click", function () {
-            window.location.href = "IRCTC 4.html";
-        });
-        document.getElementById("book").addEventListener("click", function () {
-            if (totaloccupied == 0) {
-                alert("Please select your seats");
+
+        function toggleSeat(seatDiv, seat) {
+            const msg = document.getElementById("statusMsg");
+            msg.textContent = "";
+
+            if (seatDiv.classList.contains("selected")) {
+                seatDiv.classList.remove("selected");
+                selectedSeatIds = selectedSeatIds.filter(id => id !== seat.id);
+                totalSelected--;
             } else {
-                alert("Successfully booked your seats");
-                // Change selected seats to occupied
-                const selectedSeats = document.querySelectorAll(".seat.selected");
-                selectedSeats.forEach((seat) => {
-                    seat.classList.remove("selected");
-                    seat.classList.add("occupied");
-                });
-                // Reset totaloccupied count after booking
-                totaloccupied = 0;
+                if (totalSelected >= MAX_SEATS) {
+                    msg.textContent = `You can select a maximum of ${MAX_SEATS} seats.`;
+                    return;
+                }
+                seatDiv.classList.add("selected");
+                selectedSeatIds.push(seat.id);
+                totalSelected++;
             }
-        });
+        }
+
+        function applyPreferenceFilter() {
+            if (currentSeatsData.length === 0) {
+                document.getElementById("statusMsg").textContent =
+                    "Please select a coach first.";
+                return;
+            }
+            const pref = document.getElementById("prefSelect").value;
+            selectedSeatIds = [];
+            totalSelected   = 0;
+            renderSeatGrid(currentSeatsData, pref);
+        }
+
+        async function confirmUpgrade() {
+            const msg = document.getElementById("statusMsg");
+
+            if (!upgradePNR) {
+                msg.textContent = "No PNR found. Please go back and enter your PNR.";
+                return;
+            }
+            if (currentCoachId === null) {
+                msg.textContent = "Please select an AC coach first.";
+                return;
+            }
+            if (selectedSeatIds.length === 0) {
+                msg.textContent = "Please select at least one AC seat for upgrade.";
+                return;
+            }
+
+            msg.textContent = "Processing upgrade...";
+
+            try {
+                const resp = await fetch("http://127.0.0.1:5000/api/upgrade", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        pnr:          upgradePNR,
+                        new_coach_id: currentCoachId,
+                        new_seat_ids: selectedSeatIds
+                    })
+                });
+                const result = await resp.json();
+
+                if (result.success) {
+                    msg.textContent = "";
+
+                    // Mark selected seats as occupied in UI
+                    document.querySelectorAll(".seat.selected").forEach(s => {
+                        s.classList.remove("selected");
+                        s.classList.add("occupied");
+                    });
+                    selectedSeatIds = [];
+                    totalSelected   = 0;
+
+                    // Show success modal
+                    const title = document.getElementById("modalTitle");
+                    title.textContent = "✓ Upgrade Successful!";
+                    title.className   = "success";
+                    document.getElementById("modalDesc").textContent =
+                        "Your ticket has been upgraded to AC class. Sleeper seat released.";
+                    document.getElementById("modalPnr").style.display = "block";
+                    document.getElementById("modalPnr").textContent   = result.pnr;
+                    document.getElementById("modalTrain").textContent = `Train: ${trainName}`;
+                    document.getElementById("modalCoach").textContent =
+                        `New Coach: AC — ${COACH_NAMES[currentCoachIndex]}`;
+                    document.getElementById("modalSeats").textContent =
+                        `New Seats: ${result.seat_numbers.join(", ")}`;
+                    document.getElementById("confirmModal").classList.add("show");
+
+                } else {
+                    // Show error modal (no seats available or other issue)
+                    msg.textContent = "";
+                    const title = document.getElementById("modalTitle");
+                    title.textContent = "✗ Upgrade Failed";
+                    title.className   = "error";
+                    document.getElementById("modalDesc").textContent  = result.message;
+                    document.getElementById("modalPnr").style.display = "none";
+                    document.getElementById("modalTrain").textContent  = "";
+                    document.getElementById("modalCoach").textContent  = "";
+                    document.getElementById("modalSeats").textContent  = "";
+                    document.getElementById("confirmModal").classList.add("show");
+                }
+            } catch (err) {
+                msg.textContent = "Upgrade failed. Is Flask running? (python app.py)";
+            }
+        }
+
+        function closeModal() {
+            document.getElementById("confirmModal").classList.remove("show");
+        }
     </script>
 </body>
 

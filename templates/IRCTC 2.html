@@ -81,6 +81,19 @@
             top:550px;
             left:100px;
             width: 300px;
+            font-size: 18px;
+            height: 36px;
+            border-radius: 4px;
+            border: 1px solid #aaa;
+            padding: 0 8px;
+        }
+        #pnrMsg {
+            position: absolute;
+            top: 645px;
+            left: 100px;
+            font-size: 14px;
+            color: #cc0000;
+            font-family: Arial, sans-serif;
         }
     </style>
 </head>
@@ -98,37 +111,80 @@
         <div class="icon" id="or">Or</div>
 
         <label for="pnrinp" class="icon" id="pnrnum">Enter Pnr Number :</label>
-        <input type="text" id="pnrinp" class="icon">
+        <input type="text" id="pnrinp" placeholder="Enter 10-digit PNR">
 
         <div class="icon" id="f2">Upgrade Ticket</div>
         <div class="icon" id="back">back</div>
+        <div id="pnrMsg"></div>
     </div>
 
     <script>
-        const initialPNRNumbers = [
-            "1111111111",
-            "2222222222",
-            "3333333333",
-            "4444444444",
-            "5555555555",
-            "6666666666",
-            "7777777777",
-            "8888888888"
-        ];
-
         document.getElementById("back").addEventListener("click", function () {
             window.location.href = "../index.html";
         });
+
         document.getElementById("f1").addEventListener("click", function () {
             window.location.href = "IRCTC 3.html";
         });
-        document.getElementById("f2").addEventListener("click", function () {
-            const enteredPNR = document.getElementById("pnrinp").value;
-            if (initialPNRNumbers.includes(enteredPNR)) 
-            {
-                window.location.href = "IRCTC 4.html";
-            } else {
-                alert("Error: PNR number not found");
+
+        document.getElementById("f2").addEventListener("click", async function () {
+            const enteredPNR = document.getElementById("pnrinp").value.trim();
+            const msgEl      = document.getElementById("pnrMsg");
+            msgEl.textContent = "";
+
+            if (!enteredPNR) {
+                msgEl.textContent = "Please enter your PNR number.";
+                return;
+            }
+
+            msgEl.style.color   = "#555";
+            msgEl.textContent   = "Validating PNR...";
+
+            try {
+                const resp = await fetch(
+                    `http://127.0.0.1:5000/api/booking_status?pnr=${encodeURIComponent(enteredPNR)}`
+                );
+
+                if (resp.status === 404) {
+                    msgEl.style.color   = "#cc0000";
+                    msgEl.textContent   = "PNR not found. Please check and try again.";
+                    return;
+                }
+                if (!resp.ok) throw new Error("Server error");
+
+                const booking = await resp.json();
+
+                // Only allow upgrade from Sleeper bookings that are still 'Booked'
+                if (booking.status === "Upgraded") {
+                    msgEl.style.color   = "#cc0000";
+                    msgEl.textContent   = "This booking has already been upgraded.";
+                    return;
+                }
+                if (booking.status === "Cancelled") {
+                    msgEl.style.color   = "#cc0000";
+                    msgEl.textContent   = "This booking has been cancelled.";
+                    return;
+                }
+                if (booking.coach_type !== "Sleeper") {
+                    msgEl.style.color   = "#cc0000";
+                    msgEl.textContent   = "Only Sleeper class bookings can be upgraded to AC.";
+                    return;
+                }
+
+                // Valid — store PNR and train info, navigate to upgrade page
+                localStorage.setItem("upgradePNR",  booking.pnr);
+                localStorage.setItem("trainId",     booking.train_id);
+                localStorage.setItem("trainName",   booking.train_name);
+                msgEl.style.color   = "#007700";
+                msgEl.textContent   = "PNR validated. Redirecting to upgrade page...";
+
+                setTimeout(() => {
+                    window.location.href = "AC Coach copy.html";
+                }, 800);
+
+            } catch (err) {
+                msgEl.style.color   = "#cc0000";
+                msgEl.textContent   = "Could not validate PNR. Is Flask running? (python app.py)";
             }
         });
     </script>
