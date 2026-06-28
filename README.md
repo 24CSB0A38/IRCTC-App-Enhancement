@@ -11,5 +11,3 @@ The project aims to upgrade the IRCTC application by enhancing its booking capac
  these upgrades, the IRCTC app is positioned to deliver a more reliable
  and satisfying user experience, leading to improved customer satisfaction**
 
-
-https://snehith-yamlapalli.github.io/Irctc-App-Enhancement/
