@@ -51,7 +51,7 @@ def get_seat_map(train_id: int, coach_type: str, coach_name: str) -> dict:
     Returns None if coach not found.
     """
     conn = get_connection()
-    cur = conn.cursor(dictionary=True)
+    cur = conn.cursor(dictionary=True, buffered=True)
     try:
         cur.execute(
             "SELECT id FROM coaches WHERE train_id=%s AND coach_type=%s AND coach_name=%s",
@@ -85,7 +85,7 @@ def get_vacancy(train_id: int) -> dict:
         {"sleeper": int, "ac": int}
     """
     conn = get_connection()
-    cur = conn.cursor(dictionary=True)
+    cur = conn.cursor(dictionary=True, buffered=True)
     try:
         cur.execute("""
             SELECT c.coach_type, COUNT(*) AS available
@@ -130,7 +130,7 @@ def book_seats(user_email: str, train_id: int, coach_id: int, seat_ids: list) ->
         return {"success": False, "message": "Cannot book more than 12 seats in one booking."}
 
     conn = get_connection()
-    cur = conn.cursor(dictionary=True)
+    cur = conn.cursor(dictionary=True, buffered=True)
     try:
         conn.start_transaction()
 
@@ -205,7 +205,7 @@ def upgrade_seat(pnr: str, new_coach_id: int, new_seat_ids: list) -> dict:
         return {"success": False, "message": "No seats selected for upgrade."}
 
     conn = get_connection()
-    cur = conn.cursor(dictionary=True)
+    cur = conn.cursor(dictionary=True, buffered=True)
     try:
         conn.start_transaction()
 
@@ -290,7 +290,7 @@ def get_booking_by_pnr(pnr: str) -> Optional[dict]:
                             train_no, train_name, coach_type, coach_name
     """
     conn = get_connection()
-    cur = conn.cursor(dictionary=True)
+    cur = conn.cursor(dictionary=True, buffered=True)
     try:
         cur.execute("""
             SELECT b.pnr, b.user_email, b.train_id, b.coach_id,
