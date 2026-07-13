@@ -1,171 +1,127 @@
 # IRCTC Application Enhancement
 
-An enhanced IRCTC booking system that adds dynamic seat selection, seat preference filtering, MySQL-backed bookings, simultaneous booking protection, and seat upgrade functionality on top of the existing IRCTC web interface.
+An enhanced, high-performance IRCTC booking system that adds dynamic seat selection, seat preference filtering, MySQL-backed bookings, simultaneous booking protection, and seat upgrade functionality on top of a modern, clean light-themed web interface.
 
 ---
 
-## Technologies Used
+## 🎨 Premium Light-Theme Interface
 
-| Layer     | Technology                          |
-|-----------|-------------------------------------|
-| Frontend  | HTML, CSS, JavaScript (Vanilla)     |
-| Backend   | Python 3, Flask                     |
-| Database  | MySQL                               |
-| Library   | mysql-connector-python, requests    |
-
----
-
-## Features Implemented
-
-### 1. Dynamic Seat Selection
-- Users select a train → choose a class (Sleeper or AC) → select a coach (S1–S9 or A1–A5).
-- The seat grid is loaded **live from MySQL** — no hardcoded seat data.
-- Available seats are shown in grey, occupied seats in red, and selected seats in green.
-- Users can select any available seat by clicking it; clicking again deselects it.
-
-### 2. Seat Preference Selection
-- A **Seat Preference** dropdown above the seat grid lets users filter seats by berth type:
-  - **Sleeper**: Lower Berth (LB), Middle Berth (MB), Upper Berth (UB), Side Lower (SLB), Side Upper (SUB)
-  - **AC**: Lower Berth (LB), Upper Berth (UB), Side Lower (SLB), Side Upper (SUB)
-- Each seat displays its berth type label (LB / MB / UB / SLB / SUB).
-- Seats that do not match the selected preference are dimmed and non-selectable.
-- If no seats of the selected preference are available, an appropriate message is shown.
-
-### 3. MySQL-Backed Booking System
-Five database tables store all booking data:
-
-| Table     | Purpose                                      |
-|-----------|----------------------------------------------|
-| users     | Passenger accounts                           |
-| trains    | Train list with timings                      |
-| coaches   | Coaches per train (Sleeper S1–S9, AC A1–A5) |
-| seats     | Individual seats with type and booked status |
-| bookings  | Booking records with PNR and seat numbers    |
-
-- **`schema.sql`** creates all tables and seeds data for 8 trains.
-- Seat availability is computed directly from the `seats` table — no caching.
-
-### 4. Simultaneous Booking Protection (Double-Booking Prevention)
-- The booking API (`/api/book`) uses a **MySQL transaction** with `SELECT ... FOR UPDATE` to lock the selected seat rows before committing.
-- If two users attempt to book the same seat at the same time, the second request will find the seat already marked as booked after acquiring the lock and will receive a clear error message: *"Seat(s) X were just booked by another user. Please select different seats."*
-- `ROLLBACK` is called on any error to ensure no partial or orphaned booking is left in the database.
-
-### 5. Booking Confirmation with Generated PNR
-- After a successful booking, a unique **10-digit numeric PNR** is generated and stored in the `bookings` table.
-- A confirmation modal displays:
-  - The generated PNR
-  - Train name and number
-  - Coach name
-  - Booked seat numbers
-
-### 6. Real-Time Vacancy Display
-- The train details page (`IRCTC 5.html`) fetches **live vacancy counts** from MySQL via `/api/vacancy`.
-- Sleeper and AC counts update automatically after each booking or upgrade — they are never cached in `localStorage`.
-
-### 7. Seat Upgrade (Sleeper → AC)
-- From the options page, users enter their existing PNR.
-- The system validates the PNR against the database (checks that the booking exists, is in `Booked` status, and is a Sleeper booking).
-- Users then select available AC seats.
-- The upgrade is performed in a **single MySQL transaction**:
-  1. Old Sleeper seat(s) are released (`is_booked = 0`).
-  2. New AC seat(s) are marked as booked (`is_booked = 1`).
-  3. The booking record is updated: same PNR, new coach, new seat numbers, status = `Upgraded`.
-- If the selected AC seats are no longer available (grabbed by another user), the upgrade is rejected and the existing Sleeper booking is preserved.
-- If no AC seats are available at all, a message is displayed without changing anything.
+The entire application has been redesigned using a clean, modern Light-Theme UI built with:
+- **Typography**: Inter (Google Fonts) for clear readability.
+- **Accent Colors**: Clean brand blues (`#0056B3`, `#004085`) and success greens (`#28A745`).
+- **Layouts**: Dashboard cards, responsive grids, and structured components.
+- **Visual hierarchy**: Highlighted badges, subtle shadows, and color-coded seat arrangements (available in grey, occupied in red, selected in green).
 
 ---
 
-## Database Setup
+## 🔑 Demo Credentials & Mock Data
 
-### Prerequisites
-- MySQL 8.x installed and running
-- Python 3.8+
+For quick testing and interactive project presentations, the following values are hardcoded and seeded into the system:
 
-### Step 1 — Create database and tables
+### 1. User Authentication
+* **Default Email**: `demo@irctc.com`
+* **Default Password**: `demo123`
+* *Note: A convenient **Autofill** button has been added to the login card so you can log in instantly with a single click.*
+
+### 2. Pre-seeded Demo Booking (PNR)
+* **Demo PNR**: `1234567890`
+* **Details**: Booked on train *12727 (Godavari Express)*, Sleeper Coach *S1*, Seats *1, 2*.
+* *Use case*: Put this PNR into the **PNR Status** check to view ticket details, or use it on the **Upgrade Ticket** screen to upgrade seats from Sleeper to AC instantly.
+
+---
+
+## 💻 Tech Stack
+
+| Layer | Technology |
+|---|---|
+| **Frontend** | HTML5, CSS3 (Vanilla), JavaScript (ES6+) |
+| **Backend** | Python 3, Flask |
+| **Database** | MySQL 8.x |
+| **Libraries** | mysql-connector-python, requests |
+
+---
+
+## 🚀 How to Run the Project on Mac
+
+Follow these simple steps to set up and start the application.
+
+### Step 1 — Install Dependencies (Homebrew & MySQL)
+Open your macOS Terminal and run:
 ```bash
-mysql -u root -p < schema.sql
+# 1. Install Homebrew (skip if already installed)
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+
+# 2. Add Homebrew to your path
+echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> ~/.zprofile
+eval "$(/opt/homebrew/bin/brew shellenv)"
+
+# 3. Install MySQL
+brew install mysql
+
+# 4. Start MySQL background service
+brew services start mysql
 ```
 
-### Step 2 — Configure credentials
-Edit `db.py` and update `DB_CONFIG`:
-```python
-DB_CONFIG = {
-    "host":     "localhost",
-    "user":     "root",
-    "password": "your_password",   # change this
-    "database": "irctc_db",
-}
-```
-
-### Step 3 — Install Python dependencies
+### Step 2 — Seed the Database
+Make sure MySQL is running, navigate to your project directory, and import the schema:
 ```bash
-pip install -r requirements.txt
+cd ~/Downloads/Irctc-App-Enhancement-main
+/opt/homebrew/bin/mysql -u root < schema.sql
 ```
 
-### Step 4 — Run the Flask server
+### Step 3 — Install Python Packages
 ```bash
-python app.py
+pip3 install flask mysql-connector-python requests
 ```
 
-The server starts at `http://127.0.0.1:5000/`.
-
-### Step 5 — Open the app
-Open `index.html` in your browser (or navigate to `http://127.0.0.1:5000/`), log in, and start booking.
+### Step 4 — Run the App (One-Click Launcher)
+Run the launcher script to start MySQL, start the Flask server, and automatically open your default browser:
+```bash
+bash run.sh
+```
+*Keep this Terminal window open while using the application!*
 
 ---
 
-## Project Structure
+## 🎬 How to Deliver a Great Demo
+
+Here is the recommended workflow to demonstrate all features:
+
+1. **Start the Launcher**: Run `bash run.sh` in the Terminal. It opens `http://127.0.0.1:5000` in Safari/Chrome.
+2. **Demonstrate Login**: Click *Log in / Sign Up*, click **Autofill** to insert `demo@irctc.com` / `demo123`, and hit Continue. The button in the header now displays your email.
+3. **Check PNR Status**: Click *PNR Status* on the main page, type `1234567890`, and click Check Status. You will see passenger details loaded live from MySQL.
+4. **Demonstrate Seat Upgrades**:
+   - Go to *Search Trains* (From: Hyderabad, To: Visakhapatnam, Travel Date, Class: Sleeper) and click Search.
+   - Click **Upgrade Ticket**, enter `1234567890`, and click Upgrade.
+   - You'll be redirected to the AC Coach map. Choose available seats and click **Confirm Upgrade**. The system releases Sleeper seats 1 & 2, books the new AC seats, and updates the status to `Upgraded` under the same PNR.
+5. **Demonstrate New Booking Flow**:
+   - Click *Book New Ticket*, select **Duronto Express**, view the live vacancy counts, and select Sleeper.
+   - Select seats in the interactive grid and click **Book Selected**. A modal showing your newly generated 10-digit PNR pops up.
+6. **Demonstrate Live Tracking**: Click *Running Train Status* on the home page, enter a train number (e.g. `12727`), and check live tracking position and delays.
+
+---
+
+## 📁 Project Directory Structure
 
 ```
 Irctc-App-Enhancement/
-├── index.html                  # Main landing page
-├── app.py                      # Flask server + booking API routes
-├── db.py                       # MySQL helpers (transactions, queries)
-├── schema.sql                  # Database schema + seed data
-├── requirements.txt            # Python dependencies
-├── pnr.py                      # Existing PNR status helper
-├── main.py                     # Existing CLI train-status tool
-├── stations.json               # Station codes reference
+├── index.html                   # Main entry / Search page
+├── app.py                       # Flask server & backend API routes
+├── db.py                        # MySQL connection pooling & transaction helpers
+├── schema.sql                   # Database setup & sample train inserts
+├── requirements.txt             # Python packages
+├── run.sh                       # One-click shell launcher
+├── pnr.py                       # PNR helper modules
+├── stations.json                # Train station mappings
 └── templates/
-    ├── login.html              # Login / sign-up page
-    ├── IRCTC 2.html            # Book or upgrade options (PNR entry + DB validation)
-    ├── IRCTC 3.html            # Train list
-    ├── IRCTC 4.html            # Tier selection (for upgrade flow)
-    ├── IRCTC 5.html            # Train details + live vacancy from DB
-    ├── Sleeper Coach.html      # Sleeper seat grid + preference filter + booking
-    ├── AC Coach.html           # AC seat grid + preference filter + booking
-    └── AC Coach copy.html      # AC seat grid for upgrade flow
+    ├── login.html               # Tabbed Login / Sign-up form (with demo autofill)
+    ├── booking_dashboard.html   # Booking & upgrade router
+    ├── train_list.html          # Train list view
+    ├── class_selection.html     # Real-time vacancy indicator (Sleeper/AC)
+    ├── chart_vacancy.html       # Tier availability chart
+    ├── sleeper_coach.html       # Sleeper coach seat selection grid
+    ├── ac_coach.html            # AC coach seat selection grid
+    ├── upgrade_ac_coach.html    # Upgrade seat assignment grid
+    ├── pnr_status.html          # PNR status inquiry form
+    └── train_status.html        # Live train positioning tracking
 ```
-
----
-
-## API Endpoints
-
-| Method | Endpoint               | Description                                          |
-|--------|------------------------|------------------------------------------------------|
-| GET    | `/api/seats`           | Seat map for a coach (coach_type, coach_name, train_id) |
-| GET    | `/api/vacancy`         | Live Sleeper + AC vacancy counts for a train         |
-| POST   | `/api/book`            | Book seats (transaction + SELECT FOR UPDATE)         |
-| POST   | `/api/upgrade`         | Upgrade Sleeper → AC (single transaction)            |
-| GET    | `/api/booking_status`  | Booking details by PNR                               |
-| POST   | `/getstatus`           | Live train running status (existing feature)         |
-
----
-
-## Booking Capacity
-
-- A single booking supports **up to 12 passengers**.
-- Attempting to select more than 12 seats shows an error and prevents submission.
-
----
-
-## Resume Alignment
-
-| Resume Statement | Implementation |
-|---|---|
-| Enhanced IRCTC booking with dynamic seat selection | `Sleeper Coach.html`, `AC Coach.html` — real seat map from MySQL |
-| Intuitive seat selection interface | Colour-coded grid with berth labels and compartment grouping |
-| Choose seats based on personal preferences | Seat preference dropdown filter (LB/MB/UB/SLB/SUB) |
-| Scaled for simultaneous seat selections | `SELECT ... FOR UPDATE` + `START TRANSACTION` / `COMMIT` / `ROLLBACK` in `db.py` |
-| Dynamic seat upgrades, lower to upper class | Single-transaction upgrade in `/api/upgrade` — releases old, allocates new, same PNR |
-| Technologies: HTML, CSS, JavaScript, MySQL | Full stack — Flask as thin server, MySQL as data layer |

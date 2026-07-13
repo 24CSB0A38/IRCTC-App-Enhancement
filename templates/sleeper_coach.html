@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sleeper Seat Arrangement - IRCTC</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0056B3;
+            --primary-hover: #004085;
+            --bg: #F4F6F9;
+            --card-bg: #FFFFFF;
+            --text-main: #212529;
+            --text-muted: #6C757D;
+            --border-color: #DEE2E6;
+            --accent: #E8F0FE;
+            --occupied: #FC515F;
+            --selected: #28A745;
+            --available: #E9ECEF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .header-logo h1 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+
+        .header-logo p {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 2px;
+        }
+
+        main {
+            flex: 1;
+            padding: 30px 20px;
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Controls / Coach Selector Card */
+        .controls-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .controls-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .controls-header h2 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1A1D20;
+        }
+
+        .coach-buttons {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .coach-btn {
+            background-color: #F1F3F5;
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 14px;
+        }
+
+        .coach-btn:hover {
+            background-color: #E9ECEF;
+        }
+
+        .coach-btn.selected-coach {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .action-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 9px 18px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-outline:hover {
+            background-color: #F8F9FA;
+            color: var(--text-main);
+        }
+
+        /* Filter Panel */
+        .filter-panel {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: #F8F9FA;
+            padding: 12px 20px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .filter-inputs {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        select {
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            background-color: white;
+            font-size: 14px;
+            outline: none;
+        }
+
+        #filterInfo {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* Legend Card */
+        .legend-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 12px 20px;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            font-size: 13px;
+            color: var(--text-muted);
+            align-items: center;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .legend-box {
+            width: 16px;
+            height: 16px;
+            border-radius: 4px;
+        }
+
+        /* Seating Grid */
+        .compartments {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 10px;
+        }
+
+        .compartment {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.01);
+        }
+
+        .compartment h3 {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 8px;
+        }
+
+        .seats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .seat {
+            aspect-ratio: 1.1;
+            border-radius: 8px;
+            background-color: var(--available);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid transparent;
+        }
+
+        .seat:hover {
+            transform: scale(1.05);
+            background-color: #DEE2E6;
+        }
+
+        .seat-num {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .seat-lbl {
+            font-size: 9px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .seat.occupied {
+            background-color: var(--occupied);
+            color: white;
+            cursor: not-allowed;
+        }
+
+        .seat.occupied .seat-num, .seat.occupied .seat-lbl {
+            color: white;
+        }
+
+        .seat.selected {
+            background-color: var(--selected);
+            color: white;
+        }
+
+        .seat.selected .seat-num, .seat.selected .seat-lbl {
+            color: white;
+        }
+
+        .seat.dimmed {
+            opacity: 0.25;
+            cursor: not-allowed;
+        }
+
+        .seat.side-berth {
+            grid-column: span 2;
+            aspect-ratio: 2.2;
+        }
+
+        #statusMsg {
+            font-size: 14px;
+            color: #DC3545;
+            text-align: center;
+            min-height: 20px;
+        }
+
+        /* Modal */
+        #confirmModal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.4);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #confirmModal.show {
+            display: flex;
+        }
+
+        #modalBox {
+            background: white;
+            border-radius: 16px;
+            padding: 35px;
+            max-width: 450px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        #modalBox h2 {
+            color: var(--selected);
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        #modalBox p {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+        }
+
+        .pnr-box {
+            background-color: var(--accent);
+            border: 2px dashed var(--primary);
+            color: var(--primary);
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin: 20px 0;
+        }
+
+        .modal-details {
+            text-align: left;
+            background-color: #F8F9FA;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+
+        .modal-details div {
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-logo">
+            <h1>Indian Railways</h1>
+            <p>Safety | Security | Punctuality</p>
+        </div>
+    </header>
+
+    <main>
+        <div class="controls-card">
+            <div class="controls-header">
+                <h2>Sleeper Class Arrangement</h2>
+                <div class="action-group">
+                    <button id="back" class="btn btn-outline" onclick="window.location.href='/templates/class_selection.html'">← Back</button>
+                    <button id="book" class="btn btn-primary" onclick="confirmBooking()">Book Selected</button>
+                </div>
+            </div>
+
+            <div class="coach-buttons">
+                <!-- S1 to S9 buttons -->
+                <button id="S1" class="coach-btn" onclick="handleCoachClick(0)">S1</button>
+                <button id="S2" class="coach-btn" onclick="handleCoachClick(1)">S2</button>
+                <button id="S3" class="coach-btn" onclick="handleCoachClick(2)">S3</button>
+                <button id="S4" class="coach-btn" onclick="handleCoachClick(3)">S4</button>
+                <button id="S5" class="coach-btn" onclick="handleCoachClick(4)">S5</button>
+                <button id="S6" class="coach-btn" onclick="handleCoachClick(5)">S6</button>
+                <button id="S7" class="coach-btn" onclick="handleCoachClick(6)">S7</button>
+                <button id="S8" class="coach-btn" onclick="handleCoachClick(7)">S8</button>
+                <button id="S9" class="coach-btn" onclick="handleCoachClick(8)">S9</button>
+            </div>
+
+            <div class="filter-panel">
+                <div class="filter-inputs">
+                    <label for="prefSelect" style="margin-right: 5px;">Seat Preference:</label>
+                    <select id="prefSelect">
+                        <option value="ALL">All Available</option>
+                        <option value="LB">Lower Berth (LB)</option>
+                        <option value="MB">Middle Berth (MB)</option>
+                        <option value="UB">Upper Berth (UB)</option>
+                        <option value="SLB">Side Lower Berth (SLB)</option>
+                        <option value="SUB">Side Upper Berth (SUB)</option>
+                    </select>
+                    <button class="btn btn-primary" style="padding: 8px 15px;" onclick="applyPreferenceFilter()">Apply Filter</button>
+                </div>
+                <span id="filterInfo">Select a coach above to start choosing seats.</span>
+            </div>
+        </div>
+
+        <div class="legend-card">
+            <div class="legend-item">
+                <span class="legend-box" style="background-color: var(--available);"></span> Available
+            </div>
+            <div class="legend-item">
+                <span class="legend-box" style="background-color: var(--occupied);"></span> Occupied
+            </div>
+            <div class="legend-item">
+                <span class="legend-box" style="background-color: var(--selected);"></span> Selected
+            </div>
+            <div style="flex-grow: 1;"></div>
+            <div style="font-weight: 500;">LB: Lower | MB: Middle | UB: Upper | SLB/SUB: Side Lower/Upper</div>
+        </div>
+
+        <div id="statusMsg"></div>
+
+        <div class="compartments" id="seatingArrangement">
+            <p style="text-align: center; color: var(--text-muted); width: 100%; padding: 30px;">Please click on a coach button above to load seats.</p>
+        </div>
+    </main>
+
+    <!-- Booking Confirmation Modal -->
+    <div id="confirmModal">
+        <div id="modalBox">
+            <h2>🎉 Booking Confirmed!</h2>
+            <p>Your train ticket has been booked successfully.</p>
+            <div class="pnr-box" id="modalPnr">— — — —</div>
+            <div class="modal-details">
+                <div id="modalTrain"><strong>Train:</strong> —</div>
+                <div id="modalCoach"><strong>Coach:</strong> —</div>
+                <div id="modalSeats"><strong>Seats:</strong> —</div>
+            </div>
+            <button class="btn btn-primary" onclick="closeModal()">Close Details</button>
+        </div>
+    </div>
+
+    <script>
+        const trainId     = parseInt(localStorage.getItem("trainId") || "1");
+        const userEmail   = localStorage.getItem("userEmail") || "guest@irctc.com";
+        const trainName   = localStorage.getItem("trainName") || "Selected Train";
+        const COACH_NAMES = ["S1","S2","S3","S4","S5","S6","S7","S8","S9"];
+
+        let currentCoachIndex = -1;
+        let currentCoachId    = null;
+        let currentSeatsData  = [];
+        let selectedSeatIds   = [];
+        let totalSelected     = 0;
+        const MAX_SEATS       = 12;
+
+        async function handleCoachClick(coachIndex) {
+            currentCoachIndex = coachIndex;
+            const coachName = COACH_NAMES[coachIndex];
+
+            document.querySelectorAll(".coach-btn").forEach(b => b.classList.remove("selected-coach"));
+            document.getElementById(`S${coachIndex + 1}`).classList.add("selected-coach");
+
+            selectedSeatIds = [];
+            totalSelected   = 0;
+            document.getElementById("statusMsg").textContent = "";
+
+            const seatingDiv = document.getElementById("seatingArrangement");
+            seatingDiv.innerHTML = '<p style="text-align: center; color: var(--text-muted); width: 100%; padding: 30px;">Loading seats from database...</p>';
+
+            try {
+                const resp = await fetch(
+                    `/api/seats?train_id=${trainId}&coach_type=Sleeper&coach_name=${coachName}`
+                );
+                if (!resp.ok) throw new Error("API error");
+                const data = await resp.json();
+
+                currentCoachId   = data.coach_id;
+                currentSeatsData = data.seats;
+                renderSeatGrid(currentSeatsData, "ALL");
+
+            } catch (err) {
+                seatingDiv.innerHTML =
+                    '<p style="color:red; text-align: center; width: 100%; padding: 30px;">Could not load seats. Is Flask running?</p>';
+            }
+        }
+
+        function renderSeatGrid(seats, prefFilter) {
+            const seatingDiv = document.getElementById("seatingArrangement");
+            seatingDiv.innerHTML = "";
+
+            const seatsPerComp = 8;
+            const numComps     = 9;
+
+            for (let c = 0; c < numComps; c++) {
+                const compSeats = seats.slice(c * seatsPerComp, (c + 1) * seatsPerComp);
+                if (compSeats.length === 0) break;
+
+                const compDiv = document.createElement("div");
+                compDiv.className = "compartment";
+                compDiv.innerHTML = `<h3>Compartment ${c + 1}</h3>`;
+
+                const gridDiv = document.createElement("div");
+                gridDiv.className = "seats-grid";
+
+                compSeats.forEach(seat => {
+                    const seatDiv = document.createElement("div");
+                    seatDiv.className = "seat";
+
+                    if (["SLB", "SUB"].includes(seat.seat_type)) {
+                        seatDiv.classList.add("side-berth");
+                    }
+
+                    seatDiv.innerHTML =
+                        `<span class="seat-num">${seat.seat_number}</span>` +
+                        `<span class="seat-lbl">${seat.seat_type}</span>`;
+
+                    if (seat.is_booked) {
+                        seatDiv.classList.add("occupied");
+                    } else if (prefFilter !== "ALL" && seat.seat_type !== prefFilter) {
+                        seatDiv.classList.add("dimmed");
+                    } else {
+                        if (selectedSeatIds.includes(seat.id)) {
+                            seatDiv.classList.add("selected");
+                        }
+                        seatDiv.addEventListener("click", () => toggleSeat(seatDiv, seat));
+                    }
+
+                    gridDiv.appendChild(seatDiv);
+                });
+
+                compDiv.appendChild(gridDiv);
+                seatingDiv.appendChild(compDiv);
+            }
+
+            const msg = document.getElementById("filterInfo");
+            if (prefFilter !== "ALL") {
+                const count = seats.filter(s => !s.is_booked && s.seat_type === prefFilter).length;
+                msg.textContent = `Showing ${count} available ${prefFilter} seats. Dimmed seats don't match your preference.`;
+            } else {
+                msg.textContent = `Showing all available seats. You may select up to ${MAX_SEATS}.`;
+            }
+        }
+
+        function toggleSeat(seatDiv, seat) {
+            const msg = document.getElementById("statusMsg");
+            msg.textContent = "";
+
+            if (seatDiv.classList.contains("selected")) {
+                seatDiv.classList.remove("selected");
+                selectedSeatIds = selectedSeatIds.filter(id => id !== seat.id);
+                totalSelected--;
+            } else {
+                if (totalSelected >= MAX_SEATS) {
+                    msg.textContent = `You can select a maximum of ${MAX_SEATS} seats.`;
+                    return;
+                }
+                seatDiv.classList.add("selected");
+                selectedSeatIds.push(seat.id);
+                totalSelected++;
+            }
+        }
+
+        function applyPreferenceFilter() {
+            if (currentSeatsData.length === 0) {
+                document.getElementById("statusMsg").textContent = "Please select a coach first.";
+                return;
+            }
+            const pref = document.getElementById("prefSelect").value;
+            selectedSeatIds = [];
+            totalSelected   = 0;
+            renderSeatGrid(currentSeatsData, pref);
+        }
+
+        async function confirmBooking() {
+            const msg = document.getElementById("statusMsg");
+
+            if (currentCoachId === null) {
+                msg.textContent = "Please select a coach first.";
+                return;
+            }
+            if (selectedSeatIds.length === 0) {
+                msg.textContent = "Please select at least one seat before booking.";
+                return;
+            }
+
+            msg.textContent = "Processing booking...";
+
+            try {
+                const resp = await fetch("/api/book", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        user_email: userEmail,
+                        train_id:   trainId,
+                        coach_id:   currentCoachId,
+                        seat_ids:   selectedSeatIds
+                    })
+                });
+                const result = await resp.json();
+
+                if (result.success) {
+                    msg.textContent = "";
+                    localStorage.setItem("lastPNR", result.pnr);
+
+                    document.querySelectorAll(".seat.selected").forEach(s => {
+                        s.classList.remove("selected");
+                        s.classList.add("occupied");
+                    });
+                    selectedSeatIds = [];
+                    totalSelected   = 0;
+
+                    document.getElementById("modalPnr").textContent  = result.pnr;
+                    document.getElementById("modalTrain").innerHTML = `<strong>Train:</strong> ${trainName}`;
+                    document.getElementById("modalCoach").innerHTML = `<strong>Coach:</strong> Sleeper — ${COACH_NAMES[currentCoachIndex]}`;
+                    document.getElementById("modalSeats").innerHTML = `<strong>Seats:</strong> ${result.seat_numbers.join(", ")}`;
+                    document.getElementById("confirmModal").classList.add("show");
+
+                } else {
+                    msg.textContent = "⚠ " + result.message;
+                }
+            } catch (err) {
+                msg.textContent = "Booking failed. Is Flask running?";
+            }
+        }
+
+        function closeModal() {
+            document.getElementById("confirmModal").classList.remove("show");
+            window.location.href = "/";
+        }
+    </script>
+</body>
+</html>

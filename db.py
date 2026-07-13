@@ -10,6 +10,7 @@ import mysql.connector
 import random
 import string
 from datetime import datetime
+from typing import Optional
 
 # ─── Database Configuration ────────────────────────────────────────────────────
 DB_CONFIG = {
@@ -280,7 +281,7 @@ def upgrade_seat(pnr: str, new_coach_id: int, new_seat_ids: list) -> dict:
 
 # ─── Booking Status ───────────────────────────────────────────────────────────
 
-def get_booking_by_pnr(pnr: str) -> dict | None:
+def get_booking_by_pnr(pnr: str) -> Optional[dict]:
     """
     Return full booking details for a PNR, or None if not found.
 

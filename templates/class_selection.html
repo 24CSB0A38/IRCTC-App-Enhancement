@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IRCTC Project - Class Selection</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0056B3;
+            --primary-hover: #004085;
+            --bg: #F4F6F9;
+            --card-bg: #FFFFFF;
+            --text-main: #212529;
+            --text-muted: #6C757D;
+            --border-color: #DEE2E6;
+            --accent: #E8F0FE;
+            --success-bg: #E6F4EA;
+            --success-color: #137333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .header-logo h1 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+
+        .header-logo p {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 2px;
+        }
+
+        main {
+            flex: 1;
+            padding: 40px 20px;
+            max-width: 800px;
+            width: 100%;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .train-header-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+        }
+
+        .train-details-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+        }
+
+        .train-name-num h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1A1D20;
+        }
+
+        .route-times {
+            display: flex;
+            gap: 20px;
+            font-size: 14px;
+            color: var(--text-main);
+        }
+
+        .time-box {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .time-lbl {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .time-val {
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .class-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .class-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .class-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+            transition: all 0.2s ease;
+            min-height: 200px;
+        }
+
+        .class-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--primary);
+        }
+
+        .class-title-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .class-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1A1D20;
+        }
+
+        .vacancy-badge {
+            background-color: var(--success-bg);
+            color: var(--success-color);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .vacancy-badge.error {
+            background-color: #FCE8E6;
+            color: #C5221F;
+        }
+
+        .btn {
+            padding: 11px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
+            align-self: flex-start;
+        }
+
+        .btn-outline:hover {
+            background-color: #F8F9FA;
+            color: var(--text-main);
+        }
+
+        #vacancyStatus {
+            font-size: 12px;
+            color: var(--text-muted);
+            text-align: center;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-logo">
+            <h1>Indian Railways</h1>
+            <p>Safety | Security | Punctuality</p>
+        </div>
+    </header>
+
+    <main>
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h2>Select Seat Class</h2>
+            <button id="back" class="btn btn-outline">← Back</button>
+        </div>
+
+        <div class="train-header-card">
+            <div class="train-details-row">
+                <div class="train-name-num">
+                    <h3 id="trainDetails">Loading Train...</h3>
+                </div>
+            </div>
+            <div class="route-times">
+                <div class="time-box">
+                    <span class="time-lbl">Start</span>
+                    <span class="time-val" id="start">—</span>
+                </div>
+                <div class="time-box">
+                    <span class="time-lbl">Duration</span>
+                    <span class="time-val" id="Time">—</span>
+                </div>
+                <div class="time-box">
+                    <span class="time-lbl">End</span>
+                    <span class="time-val" id="end">—</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="class-grid">
+            <!-- Sleeper Card -->
+            <div class="class-card">
+                <div>
+                    <div class="class-title-row">
+                        <span class="class-name">Sleeper</span>
+                        <span class="vacancy-badge" id="Vacancy1">Checking...</span>
+                    </div>
+                    <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 20px; line-height: 1.4;">Comfortable non-AC sleeper berths. Best value for overnight journeys.</p>
+                </div>
+                <button id="fare1" class="btn btn-primary">Book Sleeper</button>
+            </div>
+
+            <!-- AC Card -->
+            <div class="class-card">
+                <div>
+                    <div class="class-title-row">
+                        <span class="class-name">AC Coach</span>
+                        <span class="vacancy-badge" id="Vacancy2">Checking...</span>
+                    </div>
+                    <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 20px; line-height: 1.4;">Air-conditioned sleeper berths with superior comfort and bedding included.</p>
+                </div>
+                <button id="fare2" class="btn btn-primary">Book AC</button>
+            </div>
+        </div>
+
+        <p id="vacancyStatus">Fetching live seat availability from database...</p>
+    </main>
+
+    <script>
+        const trainNumber = localStorage.getItem("trainNumber");
+        const trainName   = localStorage.getItem("trainName");
+        const startTime   = localStorage.getItem("startTime");
+        const totalTime   = localStorage.getItem("totalTime");
+        const endTime     = localStorage.getItem("endTime");
+        const trainId     = localStorage.getItem("trainId");
+
+        // Display train info
+        document.getElementById("trainDetails").innerText = `${trainNumber} - ${trainName}`;
+        document.getElementById("start").innerText = startTime;
+        document.getElementById("end").innerText   = endTime;
+        document.getElementById("Time").innerText  = totalTime;
+
+        // Fetch vacancy from API
+        async function fetchVacancy() {
+            if (!trainId) {
+                document.getElementById("Vacancy1").innerText = "N/A";
+                document.getElementById("Vacancy2").innerText = "N/A";
+                document.getElementById("vacancyStatus").innerText = "Train ID not set. Please select a train again.";
+                return;
+            }
+            try {
+                const resp = await fetch(`/api/vacancy?train_id=${trainId}`);
+                if (!resp.ok) throw new Error("Server error");
+                const data = await resp.json();
+                
+                document.getElementById("Vacancy1").innerText = `Available: ${data.sleeper}`;
+                document.getElementById("Vacancy2").innerText = `Available: ${data.ac}`;
+                document.getElementById("vacancyStatus").innerText = "Live seat availability loaded from database.";
+
+                localStorage.setItem("seatsSleeper", data.sleeper);
+                localStorage.setItem("seatsAC1", data.ac);
+            } catch (e) {
+                document.getElementById("Vacancy1").innerText = "Error";
+                document.getElementById("Vacancy1").className = "vacancy-badge error";
+                document.getElementById("Vacancy2").innerText = "Error";
+                document.getElementById("Vacancy2").className = "vacancy-badge error";
+                document.getElementById("vacancyStatus").innerText = "Could not fetch vacancy. Is Flask running?";
+            }
+        }
+
+        fetchVacancy();
+
+        document.getElementById("back").addEventListener("click", function () {
+            window.location.href = "/templates/train_list.html";
+        });
+
+        document.getElementById("fare1").addEventListener("click", function () {
+            localStorage.setItem("selectedTier", "Sleeper");
+            window.location.href = "/templates/sleeper_coach.html";
+        });
+
+        document.getElementById("fare2").addEventListener("click", function () {
+            localStorage.setItem("selectedTier", "AC");
+            window.location.href = "/templates/ac_coach.html";
+        });
+    </script>
+</body>
+</html>

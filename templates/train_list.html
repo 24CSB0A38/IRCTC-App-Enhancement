@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IRCTC Project - Available Trains</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0056B3;
+            --primary-hover: #004085;
+            --bg: #F4F6F9;
+            --card-bg: #FFFFFF;
+            --text-main: #212529;
+            --text-muted: #6C757D;
+            --border-color: #DEE2E6;
+            --accent: #E8F0FE;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .header-logo h1 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+
+        .header-logo p {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 2px;
+        }
+
+        main {
+            flex: 1;
+            padding: 40px 20px;
+            max-width: 800px;
+            width: 100%;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .page-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .page-title h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1A1D20;
+        }
+
+        .train-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .train-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .train-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--primary);
+        }
+
+        .train-info {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .train-name-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .train-number {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--primary);
+            background-color: var(--accent);
+            padding: 3px 8px;
+            border-radius: 4px;
+        }
+
+        .train-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .train-route-info {
+            font-size: 13px;
+            color: var(--text-muted);
+            display: flex;
+            gap: 15px;
+        }
+
+        .train-route-info span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
+            align-self: flex-start;
+        }
+
+        .btn-outline:hover {
+            background-color: #F8F9FA;
+            color: var(--text-main);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-logo">
+            <h1>Indian Railways</h1>
+            <p>Safety | Security | Punctuality</p>
+        </div>
+    </header>
+
+    <main>
+        <div class="page-title">
+            <h2>Available Trains</h2>
+            <button id="back" class="btn btn-outline">← Back</button>
+        </div>
+
+        <div class="train-list">
+            <!-- Train cards are populated statically to match the initial project style -->
+            <div class="train-card">
+                <div class="train-info">
+                    <div class="train-name-row">
+                        <span class="train-number">12727</span>
+                        <span class="train-name">Godavari Express</span>
+                    </div>
+                    <div class="train-route-info">
+                        <span>🕒 Depart: 09:00 AM</span>
+                        <span>⏳ Dur: 13 hours</span>
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="selectTrain('12727', 'Godavari Express', '09:00 AM', '13 hours')">Select Train</button>
+            </div>
+
+            <div class="train-card">
+                <div class="train-info">
+                    <div class="train-name-row">
+                        <span class="train-number">12704</span>
+                        <span class="train-name">Falaknuma Express</span>
+                    </div>
+                    <div class="train-route-info">
+                        <span>🕒 Depart: 10:30 AM</span>
+                        <span>⏳ Dur: 12h 30m</span>
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="selectTrain('12704', 'Falaknuma Express', '10:30 AM', '12 hours 30 minutes')">Select Train</button>
+            </div>
+
+            <div class="train-card">
+                <div class="train-info">
+                    <div class="train-name-row">
+                        <span class="train-number">12285</span>
+                        <span class="train-name">Duronto Express</span>
+                    </div>
+                    <div class="train-route-info">
+                        <span>🕒 Depart: 08:00 AM</span>
+                        <span>⏳ Dur: 9 hours</span>
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="selectTrain('12285', 'Duronto Express', '08:00 AM', '9 hours')">Select Train</button>
+            </div>
+
+            <div class="train-card">
+                <div class="train-info">
+                    <div class="train-name-row">
+                        <span class="train-number">12805</span>
+                        <span class="train-name">Janmabhoomi Express</span>
+                    </div>
+                    <div class="train-route-info">
+                        <span>🕒 Depart: 11:00 AM</span>
+                        <span>⏳ Dur: 10h 15m</span>
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="selectTrain('12805', 'Janmabhoomi Express', '11:00 AM', '10 hours 15 minutes')">Select Train</button>
+            </div>
+
+            <div class="train-card">
+                <div class="train-info">
+                    <div class="train-name-row">
+                        <span class="train-number">11019</span>
+                        <span class="train-name">Konark Express</span>
+                    </div>
+                    <div class="train-route-info">
+                        <span>🕒 Depart: 12:00 PM</span>
+                        <span>⏳ Dur: 9h 45m</span>
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="selectTrain('11019', 'Konark Express', '12:00 PM', '9 hours 45 minutes')">Select Train</button>
+            </div>
+
+            <div class="train-card">
+                <div class="train-info">
+                    <div class="train-name-row">
+                        <span class="train-number">17016</span>
+                        <span class="train-name">Visakha Express</span>
+                    </div>
+                    <div class="train-route-info">
+                        <span>🕒 Depart: 02:00 PM</span>
+                        <span>⏳ Dur: 8h 20m</span>
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="selectTrain('17016', 'Visakha Express', '02:00 PM', '8 hours 20 minutes')">Select Train</button>
+            </div>
+
+            <div class="train-card">
+                <div class="train-info">
+                    <div class="train-name-row">
+                        <span class="train-number">12713</span>
+                        <span class="train-name">Satavahana Express</span>
+                    </div>
+                    <div class="train-route-info">
+                        <span>🕒 Depart: 03:15 PM</span>
+                        <span>⏳ Dur: 8h 50m</span>
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="selectTrain('12713', 'Satavahana Express', '03:15 PM', '8 hours 50 minutes')">Select Train</button>
+            </div>
+
+            <div class="train-card">
+                <div class="train-info">
+                    <div class="train-name-row">
+                        <span class="train-number">17240</span>
+                        <span class="train-name">Simhadri Express</span>
+                    </div>
+                    <div class="train-route-info">
+                        <span>🕒 Depart: 01:30 PM</span>
+                        <span>⏳ Dur: 11h 10m</span>
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="selectTrain('17240', 'Simhadri Express', '01:30 PM', '11 hours 10 minutes')">Select Train</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.getElementById("back").addEventListener("click", function () {
+            window.location.href = "/templates/booking_dashboard.html";
+        });
+
+        const trainIdMap = {
+            '12727': 1,
+            '12704': 2,
+            '12285': 3,
+            '12805': 4,
+            '11019': 5,
+            '17016': 6,
+            '12713': 7,
+            '17240': 8
+        };
+
+        function selectTrain(trainNumber, trainName, startTime, totalTime) {
+            const endTime = calculateEndTime(startTime, totalTime);
+
+            localStorage.setItem("trainNumber", trainNumber);
+            localStorage.setItem("trainName", trainName);
+            localStorage.setItem("startTime", startTime);
+            localStorage.setItem("totalTime", totalTime);
+            localStorage.setItem("endTime", endTime);
+            localStorage.setItem("trainId", trainIdMap[trainNumber] || 1);
+            
+            window.location.href = "/templates/class_selection.html";
+        }
+
+        function calculateEndTime(startTime, totalTime) {
+            const startHour = parseInt(startTime.substr(0, startTime.indexOf(':')), 10);
+            const startMinute = parseInt(startTime.substr(startTime.indexOf(':') + 1, 2), 10);
+            let totalHours = 0;
+            let totalMinutes = 0;
+
+            const totalTimeParts = totalTime.split(' ');
+            for (let i = 0; i < totalTimeParts.length; i++) {
+                if (totalTimeParts[i].includes('hour')) {
+                    totalHours += parseInt(totalTimeParts[i - 1]) || 0;
+                } else if (totalTimeParts[i].includes('minute')) {
+                    totalMinutes += parseInt(totalTimeParts[i - 1]) || 0;
+                }
+            }
+
+            let endHour = startHour + totalHours;
+            let endMinute = startMinute + totalMinutes;
+
+            if (endMinute >= 60) {
+                endHour += Math.floor(endMinute / 60);
+                endMinute = endMinute % 60;
+            }
+
+            const formattedEndTime = `${endHour % 24}:${endMinute < 10 ? '0' : ''}${endMinute} ${endHour >= 12 ? 'PM' : 'AM'}`;
+            return formattedEndTime;
+        }
+    </script>
+</body>
+</html>

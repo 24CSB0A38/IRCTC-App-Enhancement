@@ -205,3 +205,8 @@ UPDATE seats SET is_booked = 1
 WHERE coach_id IN (
     SELECT id FROM coaches WHERE coach_name = 'A2'
 ) AND seat_number IN (4, 5, 6, 10, 11, 12, 16, 17, 18, 22, 23, 24);
+
+-- Seed a default booking with PNR 1234567890 for demo purposes (demo@irctc.com)
+-- Train 1 (Godavari Express), Coach S1 (ID 1), Seats 1, 2 (Seat IDs 1, 2)
+INSERT INTO bookings (pnr, user_email, train_id, coach_id, seat_ids, seat_numbers, status)
+VALUES ('1234567890', 'demo@irctc.com', 1, 1, '1,2', '1,2', 'Booked');

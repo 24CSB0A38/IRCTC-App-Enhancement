@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IRCTC Project - Chart Vacancy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0056B3;
+            --primary-hover: #004085;
+            --bg: #F4F6F9;
+            --card-bg: #FFFFFF;
+            --text-main: #212529;
+            --text-muted: #6C757D;
+            --border-color: #DEE2E6;
+            --accent: #E8F0FE;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .chart-container {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 40px;
+            width: 100%;
+            max-width: 600px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .header-section {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header-section h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1A1D20;
+        }
+
+        .header-section p {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-top: 6px;
+        }
+
+        .tier-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .tier-card {
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            background-color: #FAFAFA;
+        }
+
+        .tier-card:hover {
+            border-color: var(--primary);
+            background-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .tier-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .tier-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .tier-details {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .tier-price {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-outline:hover {
+            background-color: #F8F9FA;
+            color: var(--text-main);
+        }
+    </style>
+</head>
+<body>
+    <div class="chart-container">
+        <div class="header-section">
+            <h2>Chart Vacancy</h2>
+            <p>Please select your desired tier to view vacancy details</p>
+        </div>
+
+        <div class="tier-list">
+            <div class="tier-card" id="Tier1">
+                <div class="tier-info">
+                    <span class="tier-title">AC Tier 1</span>
+                    <span class="tier-details">Available Seats: 20</span>
+                </div>
+                <span class="tier-price">₹ 330</span>
+            </div>
+
+            <div class="tier-card" id="Tier2">
+                <div class="tier-info">
+                    <span class="tier-title">AC Tier 2</span>
+                    <span class="tier-details">Available Seats: 30</span>
+                </div>
+                <span class="tier-price">₹ 180</span>
+            </div>
+        </div>
+
+        <button id="back" class="btn btn-outline">← Back to Home</button>
+    </div>
+
+    <script>
+        document.getElementById("back").addEventListener("click", function () {
+            window.location.href = "/";
+        });
+        document.getElementById("Tier1").addEventListener("click", function () {
+            // Store selected class/tier details for the coach page if needed
+            localStorage.setItem("selectedTier", "AC");
+            window.location.href = "/templates/ac_coach.html";
+        });
+        document.getElementById("Tier2").addEventListener("click", function () {
+            localStorage.setItem("selectedTier", "AC");
+            window.location.href = "/templates/ac_coach.html";
+        });
+    </script>
+</body>
+</html>

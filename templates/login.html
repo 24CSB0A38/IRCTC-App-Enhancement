@@ -1,289 +1,296 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IRCTC PROJECT</title>
+    <title>IRCTC Project - Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        #part1 {
+        :root {
+            --primary: #0056B3;
+            --primary-hover: #004085;
+            --bg: #F4F6F9;
+            --card-bg: #FFFFFF;
+            --text-main: #212529;
+            --text-muted: #6C757D;
+            --border-color: #DEE2E6;
+            --accent: #E8F0FE;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-container {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 40px;
+            width: 100%;
+            max-width: 480px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo-section {
             text-align: center;
-            border: 2px solid rgb(0, 10, 146);
-            border-radius: 10px;
-            font-size: larger;
-            background-color: rgb(92, 136, 211);
-            height: 100px;
-            font-family: 'Bree Serif', serif;
+            margin-bottom: 30px;
         }
 
-        #maintext {
-            font-size: 40px;
+        .logo-section h1 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -0.5px;
         }
 
-        #secondtext {
-            margin-top: 10px;
-            font-size: 25px;
+        .logo-section p {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 4px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
 
-        
-        #part2 {
-            padding-top: 5px;
+        .tabs {
+            display: flex;
+            background-color: #F0F2F5;
+            border-radius: 8px;
+            padding: 4px;
+            margin-bottom: 25px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            background: none;
+            border: none;
+            padding: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active {
+            background-color: #FFFFFF;
+            color: var(--primary);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-section {
+            display: none;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .form-section.active {
+            display: flex;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
         }
 
         label {
-            vertical-align: middle;
-            font-family: Arial, sans-serif;
-            font-size: 16px;
-            color: black;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-main);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
 
-        #inner1 {
-            background-color: rgb(255, 255, 255);
-            font-size: 40px;
-        }
-        #Existing {
-            color: rgb(32, 32, 101);
-            position: absolute;
-            height: 40px;
-            width: 150px;
-            border-radius: 4px;
-            display: flex;
-            font-size: 20px;
-            font-family: 'Bree Serif', serif;
-            justify-content: center;
-            align-items: center;
-            background-color: rgb(252, 252, 252);
-            left: 250px;
-            top: 210px;
-            cursor: pointer;
+        .input-field {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s ease;
+            background-color: #FAFAFA;
         }
 
-        #Email1 {
-            color: rgb(32, 32, 101);
-            position: absolute;
-            height: 40px;
-            width: 120px;
-            border-radius: 4px;
-            display: flex;
-            font-size: 20px;
-            font-family: 'Bree Serif', serif;
-            justify-content: center;
-            align-items: center;
-            background-color: rgb(252, 252, 252);
-            left: 100px;
-            top: 300px;
+        .input-field:focus {
+            border-color: var(--primary);
+            background-color: #FFFFFF;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
             cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+            text-align: center;
         }
-        #emailinp1{
-            font-size: 20px;
-            height: 38px;
-            width: 300px;
-            position: absolute;
-            left: 250px;
-            top: 298px;
-            border-radius: 3px;
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            margin-top: 10px;
         }
-        #password1 {
-            color: rgb(32, 32, 101);
-            position: absolute;
-            height: 40px;
-            width: 120px;
-            border-radius: 4px;
-            display: flex;
-            font-size: 20px;
-            font-family: 'Bree Serif', serif;
-            justify-content: center;
-            align-items: center;
-            background-color: rgb(251, 251, 251);
-            left: 100px;
-            top: 360px;
-            cursor: pointer;
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
         }
-        #passwordinp1{
-            font-size: 20px;
-            height: 38px;
-            width: 300px;
-            position: absolute;
-            left: 250px;
-            top: 358px;
-            border-radius: 3px;
+
+        .back-link {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 13px;
         }
-        #new-user {
-            color: rgb(32, 32, 101);
-            position: absolute;
-            height: 40px;
-            width: 100px;
-            border-radius: 4px;
-            display: flex;
-            font-size: 20px;
-            font-family: 'Bree Serif', serif;
-            justify-content: center;
-            align-items: center;
-            background-color: rgb(252, 252, 252);
-            left: 280px;
-            top: 450px;
-            cursor: pointer;
+
+        .back-link a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
         }
-        #Email2 {
-            color: rgb(32, 32, 101);
-            position: absolute;
-            height: 40px;
-            width: 120px;
-            border-radius: 4px;
-            display: flex;
-            font-size: 20px;
-            font-family: 'Bree Serif', serif;
-            justify-content: center;
-            align-items: center;
-            background-color: rgb(252, 252, 252);
-            left: 100px;
-            top: 510px;
-            cursor: pointer;
-        }
-        #emailinp2{
-            font-size: 20px;
-            height: 38px;
-            width: 300px;
-            position: absolute;
-            left: 250px;
-            top: 510px;
-            border-radius: 3px;
-        }
-        #password2 {
-            color: rgb(32, 32, 101);
-            position: absolute;
-            height: 40px;
-            width: 120px;
-            border-radius: 4px;
-            display: flex;
-            font-size: 20px;
-            font-family: 'Bree Serif', serif;
-            justify-content: center;
-            align-items: center;
-            background-color: rgb(251, 251, 251);
-            left: 100px;
-            top: 570px;
-            cursor: pointer;
-        }
-        #passwordinp2{
-            font-size: 20px;
-            height: 38px;
-            width: 300px;
-            position: absolute;
-            left: 250px;
-            top: 570px;
-            border-radius: 3px;
-        }
-        #password3 {
-            color: rgb(32, 32, 101);
-            position: absolute;
-            height: 40px;
-            width: 180px;
-            border-radius: 4px;
-            display: flex;
-            font-size: 20px;
-            font-family: 'Bree Serif', serif;
-            justify-content: center;
-            align-items: center;
-            background-color: rgb(251, 251, 251);
-            left: 40px;
-            top: 628px;
-            cursor: pointer;
-        }
-        #passwordinp3{
-            font-size: 20px;
-            height: 38px;
-            width: 300px;
-            position: absolute;
-            left: 250px;
-            top: 628px;
-            border-radius: 3px;
-        }
-        #Continue {
-            color: rgb(32, 32, 101);
-            position: absolute;
-            height: 40px;
-            width: 100px;
-            border-radius: 4px;
-            display: flex;
-            font-size: 20px;
-            font-family: 'Bree Serif', serif;
-            justify-content: center;
-            align-items: center;
-            background-color: rgb(252, 252, 252);
-            left: 280px;
-            top: 700px;
-            cursor: pointer;
+
+        .back-link a:hover {
+            text-decoration: underline;
         }
     </style>
 </head>
-
 <body>
-    <div id="part1">
-        <div id="maintext">Indian Railways</div>
-        <div id="secondtext"> Safety | Security | Punctuality </div>
+    <div class="login-container">
+        <div class="logo-section">
+            <h1>Indian Railways</h1>
+            <p>Safety | Security | Punctuality</p>
+        </div>
+
+        <div class="tabs">
+            <button type="button" class="tab-btn active" onclick="switchTab('existing')">Existing User</button>
+            <button type="button" class="tab-btn" onclick="switchTab('new')">New User</button>
+        </div>
+
+        <!-- Demo credentials box -->
+        <div id="demo-credentials" style="background-color: var(--accent); padding: 12px 15px; border-radius: 8px; border: 1px solid var(--border-color); font-size: 13px; margin-bottom: 20px; display: flex; flex-direction: column; gap: 6px;">
+            <div style="font-weight: 700; color: var(--primary);">💡 Demo Credentials</div>
+            <div style="color: var(--text-muted); display: flex; justify-content: space-between; align-items: center;">
+                <span>Email: <strong>demo@irctc.com</strong><br>Password: <strong>demo123</strong></span>
+                <button type="button" class="btn btn-outline" style="padding: 6px 12px; font-size: 12px; width: auto; margin: 0;" onclick="autofillDemo()">Autofill</button>
+            </div>
+        </div>
+
+        <form id="loginForm">
+            <!-- Existing User Fields -->
+            <div id="existing-section" class="form-section active">
+                <div class="form-group">
+                    <label for="emailinp1">Email Address</label>
+                    <input type="email" id="emailinp1" class="input-field" placeholder="name@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="passwordinp1">Password</label>
+                    <input type="password" id="passwordinp1" class="input-field" placeholder="••••••••">
+                </div>
+            </div>
+
+            <!-- New User Fields -->
+            <div id="new-section" class="form-section">
+                <div class="form-group">
+                    <label for="emailinp2">Email Address</label>
+                    <input type="email" id="emailinp2" class="input-field" placeholder="name@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="passwordinp2">Password</label>
+                    <input type="password" id="passwordinp2" class="input-field" placeholder="••••••••">
+                </div>
+                <div class="form-group">
+                    <label for="passwordinp3">Re-enter Password</label>
+                    <input type="password" id="passwordinp3" class="input-field" placeholder="••••••••">
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Continue</button>
+        </form>
+
+        <div class="back-link">
+            <a href="/">← Go back to Home</a>
+        </div>
     </div>
 
-    <form id="part2">
-        <img src="WP2.jpg" alt="backgroundpic" width="1500" height="635">
-
-        <div id="Existing">Existing User</div>
-
-        <label for="emailinp1" id="Email1">Email :</label>
-        <input type="email" id="emailinp1">
-
-        <label for="passwordinp1" id="password1">Password :</label>
-        <input type="password" id="passwordinp1">
-
-        <!-- New User Section -->
-        <div id="new-user">New User</div>
-
-        <label for="emailinp2" id="Email2">Email :</label>
-        <input type="email" id="emailinp2">
-
-        <label for="passwordinp2" id="password2">Password :</label>
-        <input type="password" id="passwordinp2">
-
-        <label for="passwordinp3" id="password3">Re-enter Password :</label>
-        <input type="password" id="passwordinp3">
-
-        <button type="submit" id="Continue">Continue</button>
-    </form>
-
     <script>
-        document.getElementById('part2').addEventListener('submit', function(event) {
+        let currentTab = 'existing';
+
+        function autofillDemo() {
+            switchTab('existing');
+            document.getElementById('emailinp1').value = 'demo@irctc.com';
+            document.getElementById('passwordinp1').value = 'demo123';
+        }
+
+        function switchTab(tab) {
+            currentTab = tab;
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.form-section').forEach(sec => sec.classList.remove('active'));
+
+            if (tab === 'existing') {
+                document.querySelector('.tabs button:first-child').classList.add('active');
+                document.getElementById('existing-section').classList.add('active');
+            } else {
+                document.querySelector('.tabs button:last-child').classList.add('active');
+                document.getElementById('new-section').classList.add('active');
+            }
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', function(event) {
             event.preventDefault();
 
-            var email1 = document.getElementById('emailinp1').value;
-            var password1 = document.getElementById('passwordinp1').value;
+            if (currentTab === 'existing') {
+                var email1 = document.getElementById('emailinp1').value.trim();
+                var password1 = document.getElementById('passwordinp1').value;
 
-            var email2 = document.getElementById('emailinp2').value;
-            var password2 = document.getElementById('passwordinp2').value;
-            var password3 = document.getElementById('passwordinp3').value;
+                if (!email1 || !password1) {
+                    alert('Please enter both email and password.');
+                    return;
+                }
 
-            // If Existing User section is filled
-            if (email1 && password1) {
-                // Existing User details filled, skip New User section
                 localStorage.setItem('userEmail', email1);
-                window.location.href = '../index.html';
-            }
-            // If New User section is filled
-            else if (email2 && password2 && password3) {
-                // Ensure passwords match
+                window.location.href = '/';
+            } else {
+                var email2 = document.getElementById('emailinp2').value.trim();
+                var password2 = document.getElementById('passwordinp2').value;
+                var password3 = document.getElementById('passwordinp3').value;
+
+                if (!email2 || !password2 || !password3) {
+                    alert('Please fill all sign-up fields.');
+                    return;
+                }
+
                 if (password2 !== password3) {
                     alert('Passwords do not match!');
                     return;
                 }
-                localStorage.setItem('newUserEmail', email2);
-                window.location.href = '../index.html';
-            } else {
-                // Neither section is fully filled
-                alert('Please fill in either the Existing User or New User section.');
+
+                localStorage.setItem('userEmail', email2);
+                window.location.href = '/';
             }
         });
     </script>
-
 </body>
-
-
 </html>

@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PNR Status - IRCTC</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0056B3;
+            --primary-hover: #004085;
+            --bg: #F4F6F9;
+            --card-bg: #FFFFFF;
+            --text-main: #212529;
+            --text-muted: #6C757D;
+            --border-color: #DEE2E6;
+            --accent: #E8F0FE;
+            --success-bg: #E6F4EA;
+            --success-color: #137333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .header-logo h1 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+
+        .header-logo p {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 2px;
+        }
+
+        main {
+            flex: 1;
+            padding: 40px 20px;
+            max-width: 650px;
+            width: 100%;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            justify-content: center;
+        }
+
+        .pnr-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 35px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.03);
+        }
+
+        .pnr-card h2 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1A1D20;
+            margin-bottom: 8px;
+        }
+
+        .pnr-card p.sub {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 12px 16px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            font-size: 14px;
+            outline: none;
+            background-color: #FAFAFA;
+            transition: all 0.2s;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--primary);
+            background-color: #FFFFFF;
+        }
+
+        .btn {
+            padding: 11px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            white-space: nowrap;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
+            align-self: flex-start;
+        }
+
+        .btn-outline:hover {
+            background-color: #F8F9FA;
+            color: var(--text-main);
+        }
+
+        #msg {
+            font-size: 13px;
+            min-height: 20px;
+            margin-bottom: 15px;
+        }
+
+        /* Result Panel */
+        #result {
+            display: none;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-top: 15px;
+            background-color: #FAFAFA;
+        }
+
+        .result-header {
+            background-color: var(--accent);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .result-header .train-name {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 16px;
+        }
+
+        .result-header .pnr-badge {
+            font-size: 12px;
+            font-weight: 700;
+            background-color: #FFFFFF;
+            padding: 4px 10px;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+        }
+
+        .result-body {
+            padding: 20px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .info-item label {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .info-item span {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            text-align: center;
+            width: fit-content;
+        }
+
+        .status-booked { background-color: #E6F4EA; color: #137333; }
+        .status-upgraded { background-color: #E8F0FE; color: #1A73E8; }
+        .status-cancelled { background-color: #FCE8E6; color: #C5221F; }
+
+        .seats-section {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .seats-section label {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .seat-chips {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .seat-chip {
+            background-color: #FFFFFF;
+            border: 1px solid var(--border-color);
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .info-note {
+            background-color: #FFF8E1;
+            border: 1px solid #FFE082;
+            color: #B78103;
+            border-radius: 8px;
+            padding: 12px 15px;
+            font-size: 12px;
+            margin-top: 20px;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-logo">
+            <h1>Indian Railways</h1>
+            <p>Safety | Security | Punctuality</p>
+        </div>
+    </header>
+
+    <main>
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h2>Check PNR Status</h2>
+            <button id="back" class="btn btn-outline" onclick="window.location.href='/'">← Back</button>
+        </div>
+
+        <div class="pnr-card">
+            <h2>PNR Inquiry</h2>
+            <p class="sub">Enter your 10-digit PNR number to check your booking details.</p>
+
+            <div class="input-group">
+                <input type="text" id="pnrInput" placeholder="Enter 10-digit PNR" maxlength="10">
+                <button class="btn btn-primary" onclick="checkPNR()">Check Status</button>
+            </div>
+            <div id="msg"></div>
+
+            <div id="result">
+                <div class="result-header">
+                    <span class="train-name" id="res-train">—</span>
+                    <span class="pnr-badge" id="res-pnr">PNR: —</span>
+                </div>
+                <div class="result-body">
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <label>Train Number</label>
+                            <span id="res-trainno">—</span>
+                        </div>
+                        <div class="info-item">
+                            <label>Booking Status</label>
+                            <span id="res-status">—</span>
+                        </div>
+                        <div class="info-item">
+                            <label>Coach Type</label>
+                            <span id="res-coachtype">—</span>
+                        </div>
+                        <div class="info-item">
+                            <label>Coach Name</label>
+                            <span id="res-coachname">—</span>
+                        </div>
+                        <div class="info-item">
+                            <label>Passenger Email</label>
+                            <span id="res-email">—</span>
+                        </div>
+                        <div class="info-item">
+                            <label>Booked On</label>
+                            <span id="res-date">—</span>
+                        </div>
+                    </div>
+                    <div class="seats-section">
+                        <label>Assigned Seats</label>
+                        <div class="seat-chips" id="res-seats"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-note">
+                <span>ℹ️</span> This check only displays bookings made inside this application context.
+            </div>
+        </div>
+    </main>
+
+    <script>
+        async function checkPNR() {
+            const pnr = document.getElementById('pnrInput').value.trim();
+            const msg = document.getElementById('msg');
+            const result = document.getElementById('result');
+
+            if (!pnr || pnr.length < 6) {
+                msg.style.color = '#C5221F';
+                msg.textContent = 'Please enter a valid PNR number.';
+                result.style.display = 'none';
+                return;
+            }
+
+            msg.style.color = '#6C757D';
+            msg.textContent = 'Checking PNR status...';
+            result.style.display = 'none';
+
+            try {
+                const resp = await fetch(`/api/booking_status?pnr=${encodeURIComponent(pnr)}`);
+
+                if (resp.status === 404) {
+                    msg.style.color = '#C5221F';
+                    msg.textContent = 'PNR not found. Please try again.';
+                    return;
+                }
+                if (!resp.ok) throw new Error('Server error');
+
+                const b = await resp.json();
+                msg.style.color = '#137333';
+                msg.textContent = 'PNR status retrieved successfully.';
+
+                document.getElementById('res-train').textContent   = b.train_name || '—';
+                document.getElementById('res-pnr').textContent     = 'PNR: ' + b.pnr;
+                document.getElementById('res-trainno').textContent = b.train_no || '—';
+                document.getElementById('res-coachtype').textContent = b.coach_type || '—';
+                document.getElementById('res-coachname').textContent = b.coach_name || '—';
+                document.getElementById('res-email').textContent   = b.user_email || '—';
+                document.getElementById('res-date').textContent    = b.created_at ? b.created_at.split(' ')[0] : '—';
+
+                const statusEl = document.getElementById('res-status');
+                const s = b.status || 'Booked';
+                statusEl.innerHTML = `<span class="status-badge status-${s.toLowerCase()}">${s}</span>`;
+
+                const seatsDiv = document.getElementById('res-seats');
+                seatsDiv.innerHTML = '';
+                if (b.seat_numbers) {
+                    b.seat_numbers.split(',').forEach(s => {
+                        const chip = document.createElement('span');
+                        chip.className = 'seat-chip';
+                        chip.textContent = 'Seat ' + s.trim();
+                        seatsDiv.appendChild(chip);
+                    });
+                }
+
+                result.style.display = 'block';
+
+            } catch (err) {
+                msg.style.color = '#C5221F';
+                msg.textContent = 'Failed to connect. Is Flask running?';
+            }
+        }
+
+        document.getElementById('pnrInput').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') checkPNR();
+        });
+    </script>
+</body>
+</html>

@@ -1,11 +1,13 @@
-from flask import Flask, render_template, request, jsonify
+from flask import Flask, render_template, request, jsonify, send_from_directory
 import requests
 import datetime
 import json
+import os
 from pnr import getpnrdetails
 from db import get_seat_map, get_vacancy, book_seats, upgrade_seat, get_booking_by_pnr
 
-app = Flask(__name__)
+# Use project root as template folder so index.html is found
+app = Flask(__name__, template_folder=os.path.dirname(os.path.abspath(__file__)))
 
 
 # ─── Existing Train Live-Status Logic (unchanged) ──────────────────────────────
@@ -37,6 +39,28 @@ def gettraindelayinfo(stations, train):
 @app.route("/")
 def index():
     return render_template("index.html")
+
+
+@app.route("/pnr")
+def pnr_page():
+    return send_from_directory(
+        os.path.join(os.path.dirname(os.path.abspath(__file__)), 'templates'),
+        'pnr_status.html'
+    )
+
+
+@app.route("/trainstatus")
+def trainstatus_page():
+    return send_from_directory(
+        os.path.join(os.path.dirname(os.path.abspath(__file__)), 'templates'),
+        'train_status.html'
+    )
+
+
+# Serve all pages inside templates/ folder
+@app.route("/templates/<path:filename>")
+def templates(filename):
+    return send_from_directory(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'templates'), filename)
 
 
 @app.route("/getstatus", methods=["POST"])
